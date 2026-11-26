@@ -90,8 +90,20 @@ export const openapi = {
     '/api/produtos': {
       get: op('Apoio', 'Catálogo de produtos', { ok: json({ type: 'array', items: ref('Produto') }) }),
       post: op('Apoio', 'Cadastrar produto que não está no catálogo (nome repetido reaproveita o existente)', {
-        body: { type: 'object', required: ['nome', 'categoria', 'unidadePadrao'], properties: { nome: { type: 'string', example: 'Pimentão vermelho' }, categoria: { type: 'string', example: 'Legumes' }, unidadePadrao: { type: 'string', example: 'kg' } } },
+        body: { type: 'object', required: ['nome', 'categoria', 'unidadePadrao'], properties: { nome: { type: 'string', example: 'Pimentão vermelho' }, categoria: { type: 'string', example: 'Legumes' }, unidadePadrao: { type: 'string', example: 'kg' }, imagem: { type: 'string', description: 'Foto opcional em data URL (JPEG, PNG ou WebP, até 500 KB)', example: 'data:image/jpeg;base64,/9j/...' } } },
         status: 201,
+        ok: json(ref('Produto')),
+      }),
+    },
+    '/api/produtos/{id}/imagem': {
+      get: op('Apoio', 'Foto enviada do produto (binário; a URL vem em Produto.foto)', {
+        publica: true,
+        params: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
+        ok: { description: 'Imagem', content: { 'image/jpeg': {}, 'image/png': {}, 'image/webp': {} } },
+      }),
+      put: op('Apoio', 'Enviar ou trocar a foto (quem cadastrou o produto, admin, ou qualquer um se ele ainda não tem foto)', {
+        params: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
+        body: { type: 'object', required: ['imagem'], properties: { imagem: { type: 'string', example: 'data:image/jpeg;base64,/9j/...' } } },
         ok: json(ref('Produto')),
       }),
     },

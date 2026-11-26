@@ -1,7 +1,10 @@
-/* Fotos dos produtos (Wikimedia Commons, licenças livres — créditos em /creditos).
-   São exemplos: quando o back-end existir, use a foto que o produtor enviou na oferta.
-   kind: alface | tomate | morango | couve | cenoura | banana */
+/* Fotos dos produtos.
+   kind: alface | tomate | morango | couve | cenoura | banana → foto de exemplo (Wikimedia Commons, créditos em /creditos)
+         /api/produtos/:id/imagem?v=... → foto enviada no cadastro do produto
+         data:image/... → prévia da foto escolhida, antes de salvar
+         outro / vazio → ilustração genérica */
 import { Sprout } from 'lucide-react'
+import { urlDaApi } from '../api/client'
 import alface from '../assets/produce/alface.jpg'
 import tomate from '../assets/produce/tomate.jpg'
 import morango from '../assets/produce/morango.jpg'
@@ -10,6 +13,13 @@ import cenoura from '../assets/produce/cenoura.jpg'
 import banana from '../assets/produce/banana.jpg'
 
 export const PHOTOS = { alface, tomate, morango, couve, cenoura, banana }
+
+export function fotoSrc(kind) {
+  if (!kind) return null
+  if (kind.startsWith('/api/')) return urlDaApi(kind)
+  if (kind.startsWith('data:image/')) return kind
+  return PHOTOS[kind] ?? null
+}
 
 // Produto sem foto (ex.: cadastrado pelo produtor): ilustração genérica em vez de uma foto errada
 function Placeholder({ className, style, label, size }) {
@@ -28,10 +38,11 @@ function Placeholder({ className, style, label, size }) {
 
 /* `label` descreve a foto para leitores de tela; sem ele, a imagem é decorativa */
 export default function ProduceArt({ kind = 'alface', className, style, label, position = 'center' }) {
-  if (!PHOTOS[kind]) return <Placeholder className={className} style={style} label={label} />
+  const src = fotoSrc(kind)
+  if (!src) return <Placeholder className={className} style={style} label={label} />
   return (
     <img
-      src={PHOTOS[kind] ?? PHOTOS.alface}
+      src={src}
       alt={label ?? ''}
       className={className}
       loading="lazy"
@@ -45,10 +56,11 @@ export default function ProduceArt({ kind = 'alface', className, style, label, p
 
 /* Miniatura quadrada (listas, tabelas, cards Procura-se) */
 export function ProduceThumb({ kind, size = 32, radius = 8 }) {
-  if (!PHOTOS[kind]) return <Placeholder size={size * 0.5} style={{ width: size, height: size, borderRadius: radius }} />
+  const src = fotoSrc(kind)
+  if (!src) return <Placeholder size={size * 0.5} style={{ width: size, height: size, borderRadius: radius }} />
   return (
     <img
-      src={PHOTOS[kind] ?? PHOTOS.alface}
+      src={src}
       alt=""
       loading="lazy"
       width={size}

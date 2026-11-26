@@ -40,7 +40,7 @@ export default function PublicarProcura() {
   const existing = useApi(editing ? `/demandas/${id}` : null, undefined, { enabled: editing })
   const [initial, setInitial] = useState(EMPTY)
   const [form, setForm] = useState(EMPTY)
-  const [novo, setNovo] = useState({ nome: '', categoria: 'Legumes' })
+  const [novo, setNovo] = useState({ nome: '', categoria: 'Legumes', imagem: null })
   const [errors, setErrors] = useState({})
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
@@ -120,7 +120,7 @@ export default function PublicarProcura() {
     varejista: { organizacao: usuario.organizacao, iniciais: usuario.iniciais, tipoEstabelecimento: `${usuario.tipoEstabelecimento ?? 'Varejista'} · ${usuario.cidade ?? ''}` },
     status: 'ABERTA',
     urgente: form.prazo && new Date(form.prazo) - Date.now() < 3 * 864e5,
-    kind: form.produtoId === NOVO ? 'outro' : (produto?.foto ?? 'tomate'),
+    kind: novo.imagem || (form.produtoId === NOVO ? 'outro' : (produto?.foto ?? 'tomate')),
     produto: form.produtoId === NOVO ? novo.nome || 'novo produto' : (produto?.nome ?? 'seu produto'),
     quantidade: Number(form.quantidade) || 0,
     unidade: form.unidade,

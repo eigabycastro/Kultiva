@@ -2,6 +2,9 @@
 const BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
 const TOKEN_KEY = 'kultiva.token'
 
+// Caminho da API (ex.: /api/produtos/3/imagem) → URL completa, quando front e API estão em domínios diferentes
+export const urlDaApi = (caminho) => `${BASE}${caminho}`
+
 export const tokenStore = {
   get: () => {
     try {

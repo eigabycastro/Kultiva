@@ -103,7 +103,9 @@ model Propriedade {
 model Produto {
   id            Int    @id @default(autoincrement())
   nome          String @unique
-  foto          String @default("outro") // foto usada no front: alface, tomate, morango, couve, cenoura, banana ou outro
+  foto          String @default("outro") // alface, tomate, morango, couve, cenoura, banana, outro ou a URL da foto enviada (/api/produtos/:id/imagem?v=...)
+  imagem        Bytes? // foto enviada pelo usuário (JPEG/PNG/WebP, até 500 KB); servida em GET /api/produtos/:id/imagem
+  imagemTipo    String? // content-type da imagem
   criadoPorId   Int? // produtor que cadastrou o produto (null = catálogo da Kultiva)
   categoria     String // Hortaliças, Frutas, Legumes, Grãos
   unidadePadrao String

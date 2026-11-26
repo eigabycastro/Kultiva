@@ -17,7 +17,7 @@ import notificacoes from './routes/notificacoes.js'
 import ofertas from './routes/ofertas.js'
 import pedidos from './routes/pedidos.js'
 import previsao from './routes/previsao.js'
-import produtos from './routes/produtos.js'
+import produtos, { imagemRouter } from './routes/produtos.js'
 import propriedades from './routes/propriedades.js'
 
 export function criarApp() {
@@ -36,6 +36,7 @@ export function criarApp() {
     ],
     optionsSuccessStatus: 204
   }))  
+  app.use('/api/produtos', express.json({ limit: '1mb' })) // envio da foto do produto (base64, até 500 KB)
   app.use(express.json({ limit: '100kb' }))
 
   app.get('/', (_req, res) => res.redirect('/docs'))
@@ -46,6 +47,7 @@ export function criarApp() {
   // Rotas públicas
   app.use('/api/auth', auth) // /me e /logout validam o token dentro do próprio router
   app.use('/api/cep', cepRouter)
+  app.use('/api/produtos', imagemRouter) // só GET /:id/imagem; o resto de /api/produtos exige login
 
   // Daqui para baixo, tudo exige login (JWT); o perfil é conferido em cada router com permitir(...)
   const privado = express.Router()

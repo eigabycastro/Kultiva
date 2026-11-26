@@ -67,7 +67,7 @@ export default function CadastrarOferta() {
   const existing = useApi(editing ? `/ofertas/${id}` : null, undefined, { enabled: editing })
   const [initial, setInitial] = useState(EMPTY)
   const [form, setForm] = useState(EMPTY)
-  const [novo, setNovo] = useState({ nome: '', categoria: 'Legumes' })
+  const [novo, setNovo] = useState({ nome: '', categoria: 'Legumes', imagem: null })
   const [errors, setErrors] = useState({})
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
@@ -159,7 +159,7 @@ export default function CadastrarOferta() {
   const preview = {
     produto: form.produtoId === NOVO ? novo.nome || 'Novo produto' : (produto?.nome ?? 'Seu produto'),
     variedade: form.variedade,
-    kind: form.produtoId === NOVO ? 'outro' : produto?.foto,
+    kind: novo.imagem || (form.produtoId === NOVO ? 'outro' : produto?.foto),
     propriedade: { nome: propriedade?.nome ?? 'Sua propriedade' },
     preco: parseMoney(form.preco) ?? 0,
     unidade: form.unidade,

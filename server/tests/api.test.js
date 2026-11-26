@@ -229,3 +229,45 @@ describe('chat de negociação e catálogo', () => {
     expect((await request(app).get('/api/calendario').set(auth(tokenVarejista))).status).toBe(403)
   })
 })
+
+describe('Foto do produto', () => {
+  // PNG de 1×1 pixel
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
+  let novoId
+  afterAll(async () => {
+    if (novoId) await prisma.produto.delete({ where: { id: novoId } })
+  })
+
+  it('cadastra produto novo com foto e a imagem abre sem login', async () => {
+    const r = await request(app)
+      .post('/api/produtos')
+      .set(auth(tokenProdutor))
+      .send({ nome: `Fruta foto ${tag}`, categoria: 'Frutas', unidadePadrao: 'kg', imagem: png })
+    expect(r.status).toBe(201)
+    novoId = r.body.id
+    expect(r.body.foto).toMatch(new RegExp(`^/api/produtos/${novoId}/imagem\?v=`))
+    expect(r.body.imagem).toBeUndefined() // os bytes não voltam no JSON
+
+    const img = await request(app).get(r.body.foto)
+    expect(img.status).toBe(200)
+    expect(img.headers['content-type']).toBe('image/png')
+  })
+
+  it('a foto não vem junto na lista do catálogo', async () => {
+    const r = await request(app).get('/api/produtos').set(auth(tokenVarejista))
+    const p = r.body.find((x) => x.id === novoId)
+    expect(p.foto).toContain('/imagem')
+    expect(p).not.toHaveProperty('imagem')
+  })
+
+  it('recusa arquivo que não é imagem de verdade (400)', async () => {
+    const falso = `data:image/png;base64,${Buffer.from('isto nao e uma imagem').toString('base64')}`
+    const r = await request(app).put(`/api/produtos/${novoId}/imagem`).set(auth(tokenProdutor)).send({ imagem: falso })
+    expect(r.status).toBe(400)
+  })
+
+  it('não troca a foto de produto do catálogo que já tem foto (403)', async () => {
+    const r = await request(app).put(`/api/produtos/${ids.produto}/imagem`).set(auth(tokenVarejista)).send({ imagem: png })
+    expect(r.status).toBe(403)
+  })
+})
