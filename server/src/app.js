@@ -39,7 +39,7 @@ export function criarApp() {
   app.use(express.json({ limit: '100kb' }))
 
   app.get('/', (_req, res) => res.redirect('/docs'))
-  app.get('/api/health', (_req, res) => res.json({ ok: true, versao: '0.3.0' }))
+  app.get('/api/health', (_req, res) => res.json({ ok: true, versao: '1.0.1' }))
   app.get('/docs.json', (_req, res) => res.json(openapi))
   app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapi, { customSiteTitle: 'Kultiva API' }))
 

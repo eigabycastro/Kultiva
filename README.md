@@ -9,13 +9,17 @@
 Plataforma web B2B que conecta pequenos e médios produtores rurais ao varejo da região:<br/>
 o produtor publica o que colheu, o mercado encontra perto de casa e o pedido baixa o estoque sozinho.
 
-![Release](https://img.shields.io/badge/release-v0.3-1f5f24)
+![Release](https://img.shields.io/badge/release-v1.0.1-1f5f24)
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
 ![Node](https://img.shields.io/badge/Node.js-Express_5-339933?logo=node.js&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-PostgreSQL-2d3748?logo=prisma&logoColor=white)
 ![Testes](https://img.shields.io/badge/testes-27_passando-2e7d32)
 
 Agro + Sustentabilidade · UNIVÁS
+
+### 🌐 [kultiva-two.vercel.app](https://kultiva-two.vercel.app/)
+
+[Acessar o sistema](https://kultiva-two.vercel.app/) · [Documentação da API (Swagger)](https://kultiva-api.onrender.com/docs) · [Contas de demonstração](#contas-de-demonstração)
 
 </div>
 
@@ -28,7 +32,9 @@ Agro + Sustentabilidade · UNIVÁS
 ## Sumário
 
 - [O problema](#o-problema)
-- [Release 3: o que foi entregue](#release-3-o-que-foi-entregue)
+- [Público-alvo](#público-alvo)
+- [Backlog (histórias de usuário)](#backlog-histórias-de-usuário)
+- [Entregas por release](#entregas-por-release)
 - [Como rodar](#como-rodar)
 - [Roteiro da demonstração](#roteiro-da-demonstração)
 - [Regra de negócio](#regra-de-negócio)
@@ -38,8 +44,11 @@ Agro + Sustentabilidade · UNIVÁS
 - [Telas](#telas)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Testes e CI](#testes-e-ci)
+- [Tecnologias e por que foram escolhidas](#tecnologias-e-por-que-foram-escolhidas)
+- [Deploy](#deploy)
+- [Uso de IA](#uso-de-ia)
 - [Equipe](#equipe)
-- [Próximos passos](#próximos-passos-release-4)
+- [Próximos passos](#próximos-passos)
 
 ## O problema
 
@@ -53,7 +62,75 @@ A Kultiva resolve isso com:
 - **Negociação pelo chat:** produtor e varejista conversam dentro da plataforma, com a oferta negociada ao lado.
 - **Histórico de pedidos:** compras e vendas registradas, com filtro, busca e exportação em CSV.
 
-## Release 3: o que foi entregue
+## Público-alvo
+
+| Perfil | Quem é | O que precisa |
+| --- | --- | --- |
+| **Produtor** | Pequeno e médio produtor rural de hortifruti do Sul de Minas (sítios, chácaras, agricultura familiar) | Vender a colheita sem atravessador, saber o que a região está procurando e controlar o estoque |
+| **Varejista** | Mercados de bairro, hortifrutis, restaurantes, escolas (merenda) e distribuidoras da região | Encontrar produto fresco perto, comparar preço e comprar de vários produtores num lugar só |
+| **Administrador** | Equipe Kultiva | Moderar contas e manter a plataforma confiável |
+
+## Backlog (histórias de usuário)
+
+Prioridade: **Alta** entra no MVP; **Média** e **Baixa** são extras. Os números (USxx) aparecem nos comentários do código.
+
+| ID | História | Prioridade | Situação |
+| --- | --- | :---: | :---: |
+| US01 | Como **produtor ou varejista**, quero me cadastrar informando o CEP, para que meu endereço e minha localização sejam preenchidos sozinhos. | Alta | ✅ |
+| US02 | Como **usuário**, quero entrar e sair com e-mail e senha, para acessar só a área do meu perfil. | Alta | ✅ |
+| US03 | Como **produtor**, quero cadastrar minhas propriedades, para que os compradores saibam de onde vem o produto e a que distância estou. | Alta | ✅ |
+| US04 | Como **produtor**, quero publicar, editar, pausar e excluir ofertas com preço, quantidade e data de colheita, para vender o que colhi. | Alta | ✅ |
+| US05 | Como **varejista**, quero buscar produtos por nome, categoria, preço e distância, para achar fornecedores perto de mim. | Alta | ✅ |
+| US06 | Como **varejista**, quero fazer um pedido com vários itens do mesmo produtor, para comprar tudo de uma vez. | Alta | ✅ |
+| US07 | Como **produtor**, quero aceitar ou recusar pedidos e ver o estoque baixar sozinho, para nunca vender o que não tenho. | Alta | ✅ |
+| US08 | Como **varejista e produtor**, quero ver o histórico de pedidos com filtros e exportar em CSV, para controlar compras e vendas. | Alta | ✅ |
+| US09 | Como **varejista**, quero publicar um Procura-se com quantidade e preço máximo, para que os produtores compatíveis me ofereçam o que preciso. | Alta | ✅ |
+| US10 | Como **produtor**, quero ver os Procura-se da minha região, para vender antes mesmo de colher. | Média | ✅ |
+| US11 | Como **produtor ou varejista**, quero negociar pelo chat com a oferta ao lado, para fechar o preço sem sair da plataforma. | Média | ✅ (atualiza a cada 5 s) |
+| US12 | Como **usuário**, quero receber notificações de pedidos, mensagens e Procura-se, para responder rápido. | Média | ✅ |
+| US13 | Como **produtor**, quero um painel com vendas por semana e produtos mais vendidos, para planejar o plantio. | Média | ✅ |
+| US14 | Como **varejista**, quero favoritar ofertas, para recomprar dos mesmos produtores com facilidade. | Baixa | ✅ |
+| US15 | Como **administrador**, quero bloquear e desbloquear contas, para manter a plataforma segura. | Alta | ✅ |
+| US16 | Como **produtor**, quero cadastrar um produto que ainda não está na lista, para vender itens menos comuns. | Baixa | ✅ |
+| US17 | Como **produtor**, quero um calendário de safra com colheitas, fim de ofertas e entregas, para organizar a semana. | Baixa | ✅ |
+| US18 | Como **produtor**, quero ver a tendência de preço dos meus produtos, para decidir quanto cobrar. | Baixa | ✅ |
+| US19 | Como **usuário**, quero recuperar minha senha por e-mail, para não perder o acesso à conta. | Baixa | ⏳ |
+
+## Entregas por release
+
+| Release | Tag | O que marca |
+| --- | --- | --- |
+| Release 1: Concepção | — | Proposta neste README (aprovação do tema em sala) |
+| Release 2: Fundação | [`v0.2`](https://github.com/eigabycastro/kultiva/tree/v0.2) | Telas em React com layout base e navegação. A API, o login e o primeiro CRUD foram entregues junto com a `v0.3` (veja a observação na Release 2) |
+| Release 3: Funcionalidades | [`v0.3`](https://github.com/eigabycastro/kultiva/tree/v0.3) | API Express + Prisma, autenticação por perfil, CRUDs, regra de negócio e telas integradas |
+| Release 4: Versão final | [`v1.0`](https://github.com/eigabycastro/kultiva/tree/v1.0) | Todas as telas com dados reais, produto novo, calendário, previsão e filtros |
+| Correções pós-entrega | [`v1.0.1`](https://github.com/eigabycastro/kultiva/tree/v1.0.1) | Só correção de bugs: CORS em produção, rotas do React Router ao recarregar a página e `ErrorBoundary` |
+
+### Release 1: Concepção
+
+| Requisito | Situação | Onde está |
+| --- | :---: | --- |
+| Equipe e papéis definidos | ✅ | [Equipe](#equipe) |
+| Problema, público-alvo e nome | ✅ | [O problema](#o-problema) · [Público-alvo](#público-alvo) |
+| Backlog em histórias de usuário | ✅ | [Backlog](#backlog-histórias-de-usuário) |
+| Checklist dos requisitos e extras (≥ 8 pontos) | ✅ | Esta seção e [Pontos de complexidade](#pontos-de-complexidade) |
+| Tecnologias escolhidas e justificadas | ✅ | [Tecnologias e por que foram escolhidas](#tecnologias-e-por-que-foram-escolhidas) |
+| Esboço das telas e modelo de dados (DER) | ✅ | Protótipo no Figma ([Telas](#telas)) · [DER](#modelo-de-dados) |
+| Repositório Git e quadro de tarefas | ✅ | Este repositório · quadro em [Equipe](#equipe) |
+
+### Release 2: Fundação
+
+| Requisito | Situação | Onde está |
+| --- | :---: | --- |
+| Front, back e banco integrados | ✅ | React → API Express → Prisma → PostgreSQL (Supabase) |
+| Todas as entidades e relacionamentos | ✅ | [Modelo de dados](#modelo-de-dados) |
+| Cadastro, login e logout com senha em hash | ✅ | `bcrypt` + JWT ([Segurança](#segurança)) |
+| Primeiro CRUD completo (tela → API → banco) | ✅ | Propriedades e ofertas do produtor |
+| Layout base e navegação | ✅ | Sidebar no computador, navegação inferior no celular |
+| Deploy inicial | ✅ | [Deploy](#deploy) |
+| Tag `v0.2` | ⚠️ | A tag existe, mas marca só o front (telas e navegação). A integração com a API, o login e o primeiro CRUD foram commitados junto com a Release 3 e estão na `v0.3` |
+
+### Release 3: Funcionalidades
 
 | Requisito da release | Situação | Onde está |
 | --- | :---: | --- |
@@ -65,21 +142,32 @@ A Kultiva resolve isso com:
 | Metade dos pontos de complexidade | ✅ | 6 de 12 pontos ([tabela](#pontos-de-complexidade)) |
 | Demonstração ao vivo + tag `v0.3` | ✅ | [Roteiro da demonstração](#roteiro-da-demonstração) |
 
+### Release 4: Versão final
+
+| Requisito | Situação | Onde está |
+| --- | :---: | --- |
+| Todos os pontos de complexidade (≥ 8) | ✅ | 9 de 12 pontos ([tabela](#pontos-de-complexidade)) |
+| Validações e erros revisados, sem tela de erro do servidor | ✅ | Zod em todas as entradas, erros do Prisma traduzidos em mensagens ([errors.js](server/src/middleware/errors.js)), avisos em linha nas telas e [ErrorBoundary](src/components/ErrorBoundary.jsx) para falhas inesperadas |
+| Versão final publicada na URL pública | ✅ | [kultiva-two.vercel.app](https://kultiva-two.vercel.app/) · [Deploy](#deploy) |
+| Dados de demonstração e um usuário por perfil | ✅ | [Contas de demonstração](#contas-de-demonstração) |
+| README final com "Uso de IA" | ✅ | [Uso de IA](#uso-de-ia) |
+| Tag `v1.0` | ✅ | [`v1.0`](https://github.com/eigabycastro/kultiva/tree/v1.0); as correções de bug depois dela estão na [`v1.0.1`](https://github.com/eigabycastro/kultiva/tree/v1.0.1) |
+
 ### Pontos de complexidade
 
 | Funcionalidade | Pontos | Situação | Onde aparece |
 | --- | :---: | :---: | --- |
 | Layout responsivo | 1 | ✅ | Abaixo de 768px a sidebar vira navegação inferior e as tabelas viram cards |
-| Documentação da API (Swagger) | 1 | ✅ | `http://localhost:3333/docs` |
+| Documentação da API (Swagger) | 1 | ✅ | [kultiva-api.onrender.com/docs](https://kultiva-api.onrender.com/docs) (local: `http://localhost:3333/docs`) |
 | Dashboard com gráficos | 2 | ✅ | Vendas por semana, mais vendidos, KPIs do mês ([Dashboard.jsx](src/pages/produtor/Dashboard.jsx)) |
 | Integração com API externa | 2 | ✅ | ViaCEP preenche o endereço no cadastro e nas propriedades; coordenadas + distância (Haversine) priorizam a região |
-| CI/CD com deploy automático | 3 | 🟡 | CI pronto (lint, build e testes com PostgreSQL); o deploy automático entra na R4 |
+| CI/CD com deploy automático | 3 | ✅ | GitHub Actions roda lint, build e testes com PostgreSQL; a cada push na `main` a Vercel publica o front e o Render publica a API ([Deploy](#deploy)) |
 | Tempo real com WebSocket | 3 | ⏳ | O chat já grava no banco e atualiza a cada 5 s; o Socket.IO entra na Release 4 |
-| **Concluído** | **6 / 12** | | |
+| **Concluído** | **9 / 12** | | |
 
 ## Como rodar
 
-**Pré-requisito:** Node.js 22 ou mais novo. Não precisa instalar PostgreSQL: o projeto sobe um Postgres local via npm (`embedded-postgres`). Se preferir, use um Postgres seu ou do Neon trocando o `DATABASE_URL`.
+**Pré-requisito:** Node.js 22 ou mais novo. O banco de produção é o **Supabase** (PostgreSQL): basta colocar a string do *Session pooler* no `DATABASE_URL` do `server/.env` e pular o passo 3. Para trabalhar offline, o projeto também sobe um Postgres local via npm (`embedded-postgres`).
 
 ```bash
 # 1. dependências (front e API)
@@ -116,7 +204,7 @@ Todas com a senha **`kultiva123`**. Na tela de login há atalhos para preencher 
 
 ## Roteiro da demonstração
 
-Leva uns 10 minutos e passa por todos os itens da Release 3.
+Leva uns 10 minutos e passa pelos principais requisitos.
 
 1. **Rotas protegidas.** Abra `/produtor` sem login e veja o redirecionamento para `/login`. Em `/docs`, chame `GET /api/ofertas` sem token e veja o `401`.
 2. **Varejista busca.** Entre como *Mercado Mais* e abra **Buscar produtos**. Mude o raio de 30 para 10 km, filtre por "Legumes" e preço máximo de 5,50, ordene por menor preço e passe para a página 2.
@@ -253,6 +341,10 @@ Listas paginadas sempre respondem `{ data, page, pageSize, total, totalPages }`.
 
 ## Telas
 
+As telas foram desenhadas antes do código no Figma (**Kultiva — UI Design**), em versão para computador e para celular, e depois implementadas em React seguindo o mesmo design system (cores, tipografia Plus Jakarta Sans, componentes).
+
+- **Protótipo no Figma:** ✏️ *colar o link de visualização aqui*
+
 | # | Tela | Perfil | Rota | Dados |
 | --- | --- | --- | --- | :---: |
 | 01 | Login (com atalhos das contas de demonstração) | Todos | `/login` | API |
@@ -325,19 +417,21 @@ kultiva/
 └── .github/workflows/ci.yml   # lint, build e testes a cada push
 ```
 
-## Stack
+## Tecnologias e por que foram escolhidas
 
-| Camada | Tecnologia |
-| --- | --- |
-| Front-end | React 19, Vite, React Router, lucide-react |
-| Back-end | Node.js, Express 5 |
-| Banco e ORM | PostgreSQL + Prisma |
-| Autenticação | JWT + bcrypt |
-| Validação | Zod |
-| Documentação | Swagger (OpenAPI 3) |
-| Testes | Vitest + Supertest |
-| CI | GitHub Actions |
-| Deploy (R4) | Vercel (front), Render (API), Neon (banco) |
+| Camada | Tecnologia | Por quê |
+| --- | --- | --- |
+| Front-end | React 19 + Vite + React Router | Componentes reaproveitáveis para um design system com mais de 20 telas; o Vite deixa o desenvolvimento rápido e o React Router separa as áreas de cada perfil. Também é o que a equipe já conhecia |
+| Ícones | lucide-react | Ícones leves e consistentes, importados um a um |
+| Back-end | Node.js + Express 5 | Mesma linguagem do front (JavaScript), o que deixa todos os integrantes lerem e mexerem no código todo; o Express é simples e tem muito material de estudo |
+| Banco | PostgreSQL (Supabase) | Os dados são relacionais (usuário → propriedade → oferta → pedido) e a regra principal precisa de transação para baixar o estoque sem vender duas vezes. O Supabase oferece PostgreSQL gerenciado e gratuito |
+| ORM | Prisma | Schema legível que vira o DER, migrations versionadas no Git e queries parametrizadas, que evitam SQL Injection |
+| Autenticação | JWT + bcrypt | O JWT funciona sem sessão no servidor (importante na Vercel serverless); o bcrypt guarda a senha em hash com salt |
+| Validação | Zod | As mesmas regras validam a entrada e geram as mensagens de erro por campo que aparecem nos formulários |
+| Documentação | Swagger (OpenAPI 3) | Documenta e permite testar a API pelo navegador, em `/docs` |
+| Testes | Vitest + Supertest | Testam a API de ponta a ponta contra um PostgreSQL de verdade |
+| CI/CD | GitHub Actions + Vercel + Render | O Actions roda lint, build e testes a cada push; Vercel e Render publicam sozinhos a cada push na `main` |
+| Hospedagem | Vercel (front) + Render (API) | Planos gratuitos com HTTPS automático; o Render roda a API como servidor Node comum, sem limite de tempo de função serverless |
 
 ## Testes e CI
 
@@ -362,6 +456,38 @@ Os 27 testes cobrem:
 
 O workflow [ci.yml](.github/workflows/ci.yml) roda lint e build do front e os testes da API contra um PostgreSQL de verdade a cada push na `main` e em cada pull request.
 
+## Deploy
+
+| Parte | Onde roda | URL pública |
+| --- | --- | --- |
+| Front (React + Vite) | Vercel | **https://kultiva-two.vercel.app** |
+| API (Express) | Render | **https://kultiva-api.onrender.com** · Swagger em [`/docs`](https://kultiva-api.onrender.com/docs) · saúde em [`/api/health`](https://kultiva-api.onrender.com/api/health) |
+| Banco (PostgreSQL) | Supabase | — |
+
+Os dois serviços estão ligados ao repositório do GitHub: cada push na `main` publica o front e a API.
+
+| Serviço | Root Directory | Variáveis de ambiente |
+| --- | --- | --- |
+| Front (Vercel) | `.` (raiz, preset Vite) | `VITE_API_URL=https://kultiva-api.onrender.com` (sem `/` no final) |
+| API (Render) | `server` | `DATABASE_URL` (Supabase *Session pooler* + `?connect_timeout=30`), `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN=https://kultiva-two.vercel.app` |
+
+- O front tem rewrite para `index.html` ([vercel.json](vercel.json)), então recarregar qualquer rota do React Router (ex.: `/login`) funciona.
+- No plano gratuito, o Render "dorme" a API depois de alguns minutos sem uso, e a primeira requisição leva uns 50 s. **Antes de uma demonstração, abra [`/api/health`](https://kultiva-api.onrender.com/api/health)** e espere responder `{"ok":true}`.
+- Alternativa: a API também roda como função serverless na Vercel ([server/api/index.js](server/api/index.js) + [server/vercel.json](server/vercel.json)), com o build `npm run vercel-build` gerando o Prisma Client e aplicando as migrations. Nesse caso, acrescente `&connection_limit=1` ao `DATABASE_URL`.
+
+## Uso de IA
+
+A equipe usou IA como apoio ao desenvolvimento. Todo código gerado ou sugerido foi lido, testado e ajustado por um integrante antes de entrar no repositório, e as decisões de produto (problema, público, backlog e regras de negócio) são da equipe.
+
+| Ferramenta | Onde ajudou | Como validamos |
+| --- | --- | --- |
+| Claude Code (Anthropic), dentro do VS Code | Diagnóstico da conexão com o Supabase (tempo de conexão do Prisma e formato da `DATABASE_URL`) e alinhamento das migrations com o banco já criado | `prisma migrate status` sem pendências e login testado na aplicação |
+| Claude Code | Configuração do deploy na Vercel (API como função serverless, migrations no build, rewrites do React Router) | Build do front, chamada da função com Supertest (login 200, rota protegida 401) e teste na URL pública |
+| Claude Code | `ErrorBoundary` no front, para nenhuma falha inesperada virar tela branca | Lint e build sem erros |
+| Claude Code | Revisão dos requisitos das releases e redação de partes deste README (backlog, justificativa das tecnologias, checklist) | Revisado pela equipe e comparado com o código |
+
+**O que aprendemos:** a IA acelera tarefas de configuração e diagnóstico, mas erra quando não tem contexto. Por isso pedimos sempre explicação do que foi mudado e conferimos com testes antes de aceitar.
+
 ## Equipe
 
 | Integrante | Papel |
@@ -373,12 +499,15 @@ O workflow [ci.yml](.github/workflows/ci.yml) roda lint e build do front e os te
 
 Fluxo de trabalho: uma branch por funcionalidade, pull request revisado por outro integrante e uma tag por release (`v0.2`, `v0.3`, `v1.0`).
 
-## Próximos passos (Release 4)
+- **Quadro de tarefas:** ✏️ *colar o link do GitHub Projects / Trello aqui*
 
-- [ ] Trocar a atualização a cada 5 s do chat por Socket.IO (US11), com avisos ao vivo de pedido e Procura-se
-- [ ] Deploy automático: Vercel + Render + Neon a partir do GitHub Actions
+## Próximos passos
+
+Depois da v1.0, só correção de bugs. Ideias para uma próxima versão:
+
+- [ ] Chat em tempo real com WebSocket (US11), hoje atualizado a cada 5 s
+- [ ] Recuperação de senha por e-mail (US19)
 - [ ] Previsão de preço com IA, treinada na mesma série de pedidos que a projeção atual usa
-- [ ] Recuperação de senha por e-mail
 
 ---
 

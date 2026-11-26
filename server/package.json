@@ -1,7 +1,7 @@
 {
   "name": "kultiva-api",
   "private": true,
-  "version": "0.3.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "API REST da Kultiva (Express + Prisma + PostgreSQL)",
   "scripts": {

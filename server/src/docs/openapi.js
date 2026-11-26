@@ -34,7 +34,7 @@ export const openapi = {
   openapi: '3.0.3',
   info: {
     title: 'Kultiva API',
-    version: '0.3.0',
+    version: '1.0.1',
     description:
       'API da Kultiva: produtores rurais vendendo direto para o varejo.\n\n' +
       '1. Faça login em **POST /api/auth/login** (usuários de teste no README).\n' +
