@@ -21,6 +21,7 @@ import {
   Users,
 } from 'lucide-react'
 import Logo from '../Logo'
+import CotacoesBanner from '../CotacoesBanner'
 import { Avatar, Button, cx } from '../ui'
 import { useAuth } from '../../auth/AuthContext'
 import { api } from '../../api/client'
@@ -255,6 +256,7 @@ export default function AppLayout() {
       <div className="app__main">
         <Topbar role={role} unread={unread} />
         <main id="conteudo" className="app__content" tabIndex={-1}>
+          {role !== 'admin' && !fullScreen && <CotacoesBanner />}
           <Outlet />
           <p className="app__credits body-s">
             Fotos de produtos: Wikimedia Commons, licenças livres. <Link to="/creditos">Ver créditos</Link>

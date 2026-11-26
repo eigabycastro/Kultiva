@@ -1,0 +1,63 @@
+/* Banner de cotações CEPEA (topo da área logada) */
+.cotacoes {
+  margin-bottom: 20px;
+  padding: 10px 14px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+.cotacoes__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-brand);
+  margin-bottom: 6px;
+}
+.cotacoes__fonte {
+  color: var(--text-tertiary);
+}
+.cotacoes__fonte:hover {
+  text-decoration: underline;
+}
+.cotacoes__nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+.cotacoes__nav .icon-btn {
+  width: 28px;
+  height: 28px;
+}
+
+/* todos os iframes ocupam a mesma célula; só o ativo fica visível (troca com fade) */
+.cotacoes__palco {
+  display: grid;
+}
+.cotacoes__frame {
+  grid-area: 1 / 1;
+  width: 100%;
+  border: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+.cotacoes__frame--ativo {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 768px) {
+  .cotacoes {
+    margin: 0 0 16px;
+  }
+  .cotacoes__fonte {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cotacoes__frame {
+    transition: none;
+  }
+}
