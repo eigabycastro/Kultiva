@@ -9,7 +9,11 @@
 Plataforma web B2B que conecta pequenos e médios produtores rurais ao varejo da região:<br/>
 o produtor publica o que colheu, o mercado encontra perto de casa e o pedido baixa o estoque sozinho.
 
+<<<<<<< Updated upstream
 ![Release](https://img.shields.io/badge/release-v1.0.1-1f5f24)
+=======
+![Release](https://img.shields.io/badge/release-v1.0-1f5f24)
+>>>>>>> Stashed changes
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
 ![Node](https://img.shields.io/badge/Node.js-Express_5-339933?logo=node.js&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-PostgreSQL-2d3748?logo=prisma&logoColor=white)
@@ -98,6 +102,7 @@ Prioridade: **Alta** entra no MVP; **Média** e **Baixa** são extras. Os númer
 
 ## Entregas por release
 
+<<<<<<< Updated upstream
 | Release | Tag | O que marca |
 | --- | --- | --- |
 | Release 1: Concepção | — | Proposta neste README (aprovação do tema em sala) |
@@ -106,6 +111,8 @@ Prioridade: **Alta** entra no MVP; **Média** e **Baixa** são extras. Os númer
 | Release 4: Versão final | [`v1.0`](https://github.com/eigabycastro/kultiva/tree/v1.0) | Todas as telas com dados reais, produto novo, calendário, previsão e filtros |
 | Correções pós-entrega | [`v1.0.1`](https://github.com/eigabycastro/kultiva/tree/v1.0.1) | Só correção de bugs: CORS em produção, rotas do React Router ao recarregar a página e `ErrorBoundary` |
 
+=======
+>>>>>>> Stashed changes
 ### Release 1: Concepção
 
 | Requisito | Situação | Onde está |
@@ -128,7 +135,10 @@ Prioridade: **Alta** entra no MVP; **Média** e **Baixa** são extras. Os númer
 | Primeiro CRUD completo (tela → API → banco) | ✅ | Propriedades e ofertas do produtor |
 | Layout base e navegação | ✅ | Sidebar no computador, navegação inferior no celular |
 | Deploy inicial | ✅ | [Deploy](#deploy) |
+<<<<<<< Updated upstream
 | Tag `v0.2` | ⚠️ | A tag existe, mas marca só o front (telas e navegação). A integração com a API, o login e o primeiro CRUD foram commitados junto com a Release 3 e estão na `v0.3` |
+=======
+>>>>>>> Stashed changes
 
 ### Release 3: Funcionalidades
 
@@ -148,10 +158,17 @@ Prioridade: **Alta** entra no MVP; **Média** e **Baixa** são extras. Os númer
 | --- | :---: | --- |
 | Todos os pontos de complexidade (≥ 8) | ✅ | 9 de 12 pontos ([tabela](#pontos-de-complexidade)) |
 | Validações e erros revisados, sem tela de erro do servidor | ✅ | Zod em todas as entradas, erros do Prisma traduzidos em mensagens ([errors.js](server/src/middleware/errors.js)), avisos em linha nas telas e [ErrorBoundary](src/components/ErrorBoundary.jsx) para falhas inesperadas |
+<<<<<<< Updated upstream
 | Versão final publicada na URL pública | ✅ | [kultiva-two.vercel.app](https://kultiva-two.vercel.app/) · [Deploy](#deploy) |
 | Dados de demonstração e um usuário por perfil | ✅ | [Contas de demonstração](#contas-de-demonstração) |
 | README final com "Uso de IA" | ✅ | [Uso de IA](#uso-de-ia) |
 | Tag `v1.0` | ✅ | [`v1.0`](https://github.com/eigabycastro/kultiva/tree/v1.0); as correções de bug depois dela estão na [`v1.0.1`](https://github.com/eigabycastro/kultiva/tree/v1.0.1) |
+=======
+| Versão final publicada na URL pública | ✅ | [Deploy](#deploy) |
+| Dados de demonstração e um usuário por perfil | ✅ | [Contas de demonstração](#contas-de-demonstração) |
+| README final com "Uso de IA" | ✅ | [Uso de IA](#uso-de-ia) |
+| Tag `v1.0` | ✅ | Tag no GitHub |
+>>>>>>> Stashed changes
 
 ### Pontos de complexidade
 
@@ -161,7 +178,11 @@ Prioridade: **Alta** entra no MVP; **Média** e **Baixa** são extras. Os númer
 | Documentação da API (Swagger) | 1 | ✅ | [kultiva-api.onrender.com/docs](https://kultiva-api.onrender.com/docs) (local: `http://localhost:3333/docs`) |
 | Dashboard com gráficos | 2 | ✅ | Vendas por semana, mais vendidos, KPIs do mês ([Dashboard.jsx](src/pages/produtor/Dashboard.jsx)) |
 | Integração com API externa | 2 | ✅ | ViaCEP preenche o endereço no cadastro e nas propriedades; coordenadas + distância (Haversine) priorizam a região |
+<<<<<<< Updated upstream
 | CI/CD com deploy automático | 3 | ✅ | GitHub Actions roda lint, build e testes com PostgreSQL; a cada push na `main` a Vercel publica o front e o Render publica a API ([Deploy](#deploy)) |
+=======
+| CI/CD com deploy automático | 3 | ✅ | GitHub Actions roda lint, build e testes com PostgreSQL; a cada push na `main` a Vercel publica o front e a API e aplica as migrations no Supabase ([Deploy](#deploy)) |
+>>>>>>> Stashed changes
 | Tempo real com WebSocket | 3 | ⏳ | O chat já grava no banco e atualiza a cada 5 s; o Socket.IO entra na Release 4 |
 | **Concluído** | **9 / 12** | | |
 
@@ -430,8 +451,13 @@ kultiva/
 | Validação | Zod | As mesmas regras validam a entrada e geram as mensagens de erro por campo que aparecem nos formulários |
 | Documentação | Swagger (OpenAPI 3) | Documenta e permite testar a API pelo navegador, em `/docs` |
 | Testes | Vitest + Supertest | Testam a API de ponta a ponta contra um PostgreSQL de verdade |
+<<<<<<< Updated upstream
 | CI/CD | GitHub Actions + Vercel + Render | O Actions roda lint, build e testes a cada push; Vercel e Render publicam sozinhos a cada push na `main` |
 | Hospedagem | Vercel (front) + Render (API) | Planos gratuitos com HTTPS automático; o Render roda a API como servidor Node comum, sem limite de tempo de função serverless |
+=======
+| CI/CD | GitHub Actions + Vercel | O Actions roda lint, build e testes a cada push; a Vercel publica sozinha a cada push na `main` |
+| Hospedagem | Vercel | Plano gratuito, HTTPS automático e o mesmo serviço para front e API |
+>>>>>>> Stashed changes
 
 ## Testes e CI
 
@@ -458,6 +484,7 @@ O workflow [ci.yml](.github/workflows/ci.yml) roda lint e build do front e os te
 
 ## Deploy
 
+<<<<<<< Updated upstream
 | Parte | Onde roda | URL pública |
 | --- | --- | --- |
 | Front (React + Vite) | Vercel | **https://kultiva-two.vercel.app** |
@@ -474,6 +501,18 @@ Os dois serviços estão ligados ao repositório do GitHub: cada push na `main` 
 - O front tem rewrite para `index.html` ([vercel.json](vercel.json)), então recarregar qualquer rota do React Router (ex.: `/login`) funciona.
 - No plano gratuito, o Render "dorme" a API depois de alguns minutos sem uso, e a primeira requisição leva uns 50 s. **Antes de uma demonstração, abra [`/api/health`](https://kultiva-api.onrender.com/api/health)** e espere responder `{"ok":true}`.
 - Alternativa: a API também roda como função serverless na Vercel ([server/api/index.js](server/api/index.js) + [server/vercel.json](server/vercel.json)), com o build `npm run vercel-build` gerando o Prisma Client e aplicando as migrations. Nesse caso, acrescente `&connection_limit=1` ao `DATABASE_URL`.
+=======
+Dois projetos na Vercel ligados ao mesmo repositório do GitHub. Cada push na `main` publica os dois sozinhos.
+
+| Projeto | Root Directory | Variáveis de ambiente |
+| --- | --- | --- |
+| API | `server` | `DATABASE_URL` (Supabase *Session pooler* + `?connect_timeout=30&connection_limit=1`), `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN` (URL do front) |
+| Front | `.` (raiz, preset Vite) | `VITE_API_URL` (URL da API, sem `/` no final) |
+
+- A API roda como função serverless ([server/api/index.js](server/api/index.js)) e o build (`npm run vercel-build`) gera o Prisma Client e aplica as migrations pendentes no Supabase.
+- A função fica na região `pdx1` (Oregon), a mesma do banco (`us-west-2`), para responder mais rápido.
+- O front tem rewrite para `index.html` ([vercel.json](vercel.json)), então recarregar qualquer rota do React Router funciona.
+>>>>>>> Stashed changes
 
 ## Uso de IA
 

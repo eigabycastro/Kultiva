@@ -1,63 +1,208 @@
-/* Banner de cotações CEPEA (topo da área logada) */
+/* Faixa de cotações CEPEA (topo da área logada) */
 .cotacoes {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin-bottom: 20px;
-  padding: 10px 14px 12px;
+  padding: 10px 6px 10px 12px;
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
+  min-width: 0;
 }
+
+/* ---------- Cabeçalho (selo + fonte) ---------- */
 .cotacoes__head {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  flex-shrink: 0;
+  padding-right: 14px;
+  border-right: 1px solid var(--rule);
+}
+.cotacoes__selo {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--text-brand);
-  margin-bottom: 6px;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-sidebar);
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.cotacoes__selo svg {
+  color: var(--icon-accent);
 }
 .cotacoes__fonte {
+  font-size: 11px;
+  line-height: 14px;
   color: var(--text-tertiary);
+  white-space: nowrap;
 }
 .cotacoes__fonte:hover {
+  color: var(--text-brand);
   text-decoration: underline;
 }
-.cotacoes__nav {
+
+/* ---------- Faixa que passa ---------- */
+.cotacoes__janela {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  /* bordas esmaecidas: os itens surgem e somem suavemente */
+  mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+.cotacoes__trilho {
+  display: flex;
+  width: max-content;
+  animation: cotacoes-passa var(--duracao, 28s) linear infinite;
+}
+.cotacoes:hover .cotacoes__trilho,
+.cotacoes:focus-within .cotacoes__trilho {
+  animation-play-state: paused;
+}
+@keyframes cotacoes-passa {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.cotacoes__lista {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0 10px 0 0;
+  list-style: none;
+}
+
+/* ---------- Uma cotação ---------- */
+.cotacao {
   display: flex;
   align-items: center;
-  gap: 2px;
-  margin-left: auto;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  white-space: nowrap;
 }
-.cotacoes__nav .icon-btn {
-  width: 28px;
-  height: 28px;
-}
-
-/* todos os iframes ocupam a mesma célula; só o ativo fica visível (troca com fade) */
-.cotacoes__palco {
+.cotacao__icone {
   display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
-.cotacoes__frame {
-  grid-area: 1 / 1;
-  width: 100%;
-  border: 0;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.4s ease, visibility 0.4s;
+.cotacao__icone--alta {
+  background: var(--bg-brand-subtle);
+  color: var(--text-success);
 }
-.cotacoes__frame--ativo {
-  opacity: 1;
-  visibility: visible;
+.cotacao__icone--baixa {
+  background: var(--bg-danger-subtle);
+  color: var(--text-danger);
+}
+.cotacao__icone--estavel {
+  background: var(--bg-muted);
+  color: var(--text-tertiary);
+}
+.cotacao__texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.cotacao__nome {
+  font-size: 12px;
+  color: var(--text-secondary);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cotacao__linha {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.cotacao__valor {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.cotacao__var {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.cotacao__var--alta {
+  color: var(--text-success);
+}
+.cotacao__var--baixa {
+  color: var(--text-danger);
+}
+.cotacao__var--estavel {
+  color: var(--text-tertiary);
 }
 
+/* ---------- Carregando ---------- */
+.cotacoes__esqueleto {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  overflow: hidden;
+}
+.cotacoes__esqueleto .skeleton {
+  width: 170px;
+  height: 42px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+/* ---------- Widget original (escondido, ou de reserva) ---------- */
+.cotacoes__widget {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+}
+.cotacoes__widget--oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Celular: selo em cima, faixa embaixo ---------- */
 @media (max-width: 768px) {
   .cotacoes {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
     margin: 0 0 16px;
+    padding: 10px 0 10px;
   }
-  .cotacoes__fonte {
-    display: none;
+  .cotacoes__head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    border-right: 0;
   }
 }
 
+/* Quem pediu menos movimento: sem animação, a faixa rola com o dedo/mouse */
 @media (prefers-reduced-motion: reduce) {
-  .cotacoes__frame {
-    transition: none;
+  .cotacoes__janela {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .cotacoes__trilho {
+    animation: none;
+  }
+  .cotacoes__lista--copia {
+    display: none;
   }
 }
