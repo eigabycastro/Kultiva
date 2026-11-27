@@ -519,6 +519,11 @@ A equipe tem interesse em integrar a API externa do **CEPEA** (Centro de Estudos
 
 Como alternativa para evoluir o produto mantendo a sustentabilidade do projeto, a **próxima atualização** adicionará métricas do setor agrícola por meio da **API AGROBR**, permitindo ampliar as informações de apoio ao produtor na hora de precificar suas ofertas.
 
++### Métricas meteorológicas (Open-Meteo API)
++
++Também está nos planos da equipe incorporar **métricas meteorológicas** à plataforma por meio da integração com a **Open-Meteo API**. Aproveitando as coordenadas geográficas já cadastradas nas propriedades, o objetivo é oferecer dados climáticos (como previsão de chuva, temperatura e condições do tempo) para apoiar o produtor no planejamento de plantio, colheita e calendário de safra.
++
+
 ---
 
 <sub>Fotos de produtos: Wikimedia Commons, licenças livres (créditos em `/creditos`).</sub>
