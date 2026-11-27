@@ -508,6 +508,13 @@ Depois da v1.0, só correção de bugs. Ideias para uma próxima versão:
 - [ ] Chat em tempo real com WebSocket (US11), hoje atualizado a cada 5 s
 - [ ] Recuperação de senha por e-mail (US19)
 - [ ] Previsão de preço com IA, treinada na mesma série de pedidos que a projeção atual usa
+- [ ] Integração de métricas e indicadores agrícolas via API AGROBR para enriquecer a precificação e a previsão de preços
+
+### Integração de dados de mercado (CEPEA e AGROBR)
+
+A equipe tem interesse em integrar a API externa do **CEPEA** (Centro de Estudos Avançados em Economia Aplicada) para trazer indicadores oficiais e referências de preços de mercado diretamente para a plataforma. No entanto, devido ao **custo** de acesso à API comercial do CEPEA, a integração direta não foi viável neste momento.
+
+Como alternativa para evoluir o produto mantendo a sustentabilidade do projeto, a **próxima atualização** adicionará métricas do setor agrícola por meio da **API AGROBR**, permitindo ampliar as informações de apoio ao produtor na hora de precificar suas ofertas.
 
 ---
 
