@@ -245,7 +245,7 @@ describe('Foto do produto', () => {
       .send({ nome: `Fruta foto ${tag}`, categoria: 'Frutas', unidadePadrao: 'kg', imagem: png })
     expect(r.status).toBe(201)
     novoId = r.body.id
-    expect(r.body.foto).toMatch(new RegExp(`^/api/produtos/${novoId}/imagem\?v=`))
+    expect(r.body.foto).toMatch(new RegExp(`^/api/produtos/${novoId}/imagem\\?v=`))
     expect(r.body.imagem).toBeUndefined() // os bytes não voltam no JSON
 
     const img = await request(app).get(r.body.foto)
